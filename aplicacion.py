@@ -81,6 +81,32 @@ def crear_aplicacion(configuracion=None):
             guardar_tareas(tareas)
         return jsonify(tarea), 201
 
+    @aplicacion.patch("/tareas/<identificador>")
+    def cambiar_estado(identificador):
+        contenido = request.get_json(silent=True)
+        if not isinstance(contenido, dict) or not isinstance(
+            contenido.get("completada"), bool
+        ):
+            return jsonify(error="El estado debe ser verdadero o falso."), 400
+        with bloqueo:
+            tareas = leer_tareas()
+            for tarea in tareas:
+                if tarea["id"] == identificador:
+                    tarea["completada"] = contenido["completada"]
+                    guardar_tareas(tareas)
+                    return jsonify(tarea)
+        return jsonify(error="La tarea no existe."), 404
+
+    @aplicacion.delete("/tareas/<identificador>")
+    def eliminar_tarea(identificador):
+        with bloqueo:
+            tareas = leer_tareas()
+            restantes = [tarea for tarea in tareas if tarea["id"] != identificador]
+            if len(restantes) == len(tareas):
+                return jsonify(error="La tarea no existe."), 404
+            guardar_tareas(restantes)
+        return jsonify(mensaje="Tarea eliminada.")
+
     return aplicacion
 
 
