@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis tareas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+    <script src="{{ url_for('static', filename='tareas.js') }}" defer></script>
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="contenedor"><span class="marca">Mis tareas</span></div>
+    </header>
+    <main class="contenedor">
+      <div class="introduccion">
+        <h1>Tareas personales</h1>
+        <p>Registra tus pendientes y actualiza su estado.</p>
+      </div>
+      <div class="distribucion">
+        <section class="panel formulario-panel" aria-labelledby="titulo-registro">
+          <h2 id="titulo-registro">Nueva tarea</h2>
+          <form id="formulario-tarea">
+            <label for="nombre">Nombre <span class="obligatorio">(obligatorio)</span></label>
+            <input id="nombre" name="nombre" type="text" required>
+            <label for="descripcion">Descripción <span class="obligatorio">(obligatoria)</span></label>
+            <textarea id="descripcion" name="descripcion" rows="5" required></textarea>
+            <button type="submit" class="boton-principal">Registrar tarea</button>
+          </form>
+        </section>
+        <section class="panel" aria-labelledby="titulo-listado">
+          <h2 id="titulo-listado">Tareas registradas</h2>
+          <p id="vacio" class="vacio" hidden>No hay tareas registradas.</p>
+          <ul id="lista-tareas" class="lista-tareas"></ul>
+        </section>
+      </div>
+      <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
+    </main>
+  </body>
+</html>
